@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #05080a;
+  --bg-deep: #070c0a;
+  --bg-surface: #0b1310;
+  --bg-elevated: #111d18;
+
+  --border-hairline: rgba(57, 255, 138, 0.14);
+  --border-strong: rgba(57, 255, 138, 0.38);
+  --border-cyan: rgba(34, 211, 238, 0.3);
+
+  --signal: #39ff8a;
+  --signal-dim: #1f8f52;
+  --cyan: #22d3ee;
+  --magenta: #ff3df0;
+
+  --danger: #ff4d4d;
+  --warning: #ffb020;
+  --caution: #fbbf24;
+  --muted-severity: #64748b;
+
+  --text-primary: #eaf6f0;
+  --text-secondary: #9db3ab;
+  --text-dim: #5b6b66;
+
+  --font-display: var(--font-orbitron);
+  --font-mono: var(--font-jbmono);
+}
+
