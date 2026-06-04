@@ -28,3 +28,31 @@
   --font-mono: var(--font-jbmono);
 }
 
+@theme inline {
+  --color-void: var(--bg-void);
+  --color-deep: var(--bg-deep);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+
+  --color-hairline: var(--border-hairline);
+  --color-border-strong: var(--border-strong);
+  --color-border-cyan: var(--border-cyan);
+
+  --color-signal: var(--signal);
+  --color-signal-dim: var(--signal-dim);
+  --color-cyan: var(--cyan);
+  --color-magenta: var(--magenta);
+
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --color-caution: var(--caution);
+  --color-muted-severity: var(--muted-severity);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-dim: var(--text-dim);
+
+  --font-display: var(--font-orbitron);
+  --font-mono: var(--font-jbmono);
+}
+
