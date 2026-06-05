@@ -108,3 +108,43 @@ body {
 
 /* Visible, on-brand focus ring instead of removing it */
 :focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- Utility layer: cyberpunk effects ---------- */
+
+.font-display {
+  font-family: var(--font-display), sans-serif;
+}
+
+.text-glow-green {
+  text-shadow:
+    0 0 6px rgba(57, 255, 138, 0.75),
+    0 0 22px rgba(57, 255, 138, 0.35);
+}
+
+.text-glow-cyan {
+  text-shadow:
+    0 0 6px rgba(34, 211, 238, 0.75),
+    0 0 22px rgba(34, 211, 238, 0.35);
+}
+
+.box-glow-green {
+  box-shadow:
+    0 0 0 1px rgba(57, 255, 138, 0.25),
+    0 0 18px rgba(57, 255, 138, 0.18),
+    0 0 60px rgba(57, 255, 138, 0.06);
+}
+
+.box-glow-cyan {
+  box-shadow:
+    0 0 0 1px rgba(34, 211, 238, 0.25),
+    0 0 18px rgba(34, 211, 238, 0.18);
+}
+
+.glass-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(16, 26, 22, 0.72),
