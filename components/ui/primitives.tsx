@@ -38,3 +38,53 @@ export function Section({
             {title && (
               <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase text-text-primary text-glow-green leading-tight">
                 {title}
+              </h2>
+            )}
+            {subtitle && (
+              <p className="mt-4 max-w-2xl text-text-secondary text-base sm:text-lg leading-relaxed">
+                {subtitle}
+              </p>
+            )}
+          </RevealOnView>
+        )}
+        {children}
+      </div>
+    </section>
+  );
+}
+
+/* --------------------------- Reveal on scroll --------------------------- */
+
+export function RevealOnView({
+  children,
+  className,
+  delay = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+}) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: "-10% 0px" });
+  const reduced = useFramerReducedMotion();
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={reduced ? { opacity: 1 } : { opacity: 0, y: 24 }}
+      animate={inView ? { opacity: 1, y: 0 } : undefined}
+      transition={{ duration: 0.55, delay, ease: [0.16, 1, 0.3, 1] }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/* --------------------------------- Card --------------------------------- */
+
+export function GlassCard({
+  children,
+  className,
+  glow = "green",
+  hoverTilt = false,
