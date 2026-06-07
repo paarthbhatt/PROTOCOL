@@ -88,3 +88,63 @@ export function GlassCard({
   className,
   glow = "green",
   hoverTilt = false,
+}: {
+  children: ReactNode;
+  className?: string;
+  glow?: "green" | "cyan" | "none";
+  hoverTilt?: boolean;
+}) {
+  return (
+    <div
+      className={cn(
+        "relative rounded-xl glass-panel p-6 sm:p-7",
+        glow === "green" && "box-glow-green",
+        glow === "cyan" && "box-glow-cyan",
+        hoverTilt && "transition-transform duration-300 hover:-translate-y-1",
+        className,
+      )}
+    >
+      <span className="hud-corner tl" />
+      <span className="hud-corner tr" />
+      <span className="hud-corner bl" />
+      <span className="hud-corner br" />
+      {children}
+    </div>
+  );
+}
+
+/* ------------------------------ Glitch text ------------------------------ */
+
+export function GlitchText({ text, className }: { text: string; className?: string }) {
+  return (
+    <span className={cn("relative inline-block", className)} data-text={text}>
+      {text}
+    </span>
+  );
+}
+
+/* -------------------------------- CTA btn -------------------------------- */
+
+export function CTAButton({
+  href,
+  children,
+  variant = "solid",
+}: {
+  href: string;
+  children: ReactNode;
+  variant?: "solid" | "ghost";
+}) {
+  return (
+    <Link
+      href={href}
+      className={cn(
+        "group inline-flex items-center gap-2 rounded-md px-6 py-3 font-mono text-sm font-semibold uppercase tracking-wider transition-all duration-200",
+        variant === "solid"
+          ? "bg-signal text-void hover:shadow-[0_0_28px_rgba(57,255,138,0.55)]"
+          : "border border-border-strong text-signal hover:bg-signal/10",
+      )}
+    >
+      {children}
+      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+    </Link>
+  );
