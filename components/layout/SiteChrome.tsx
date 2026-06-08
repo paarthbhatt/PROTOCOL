@@ -28,3 +28,43 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     // Deliberate: close the mobile overlay on route change.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setOpen(false);
+  }, [pathname]);
+
+  return (
+    <>
+      <header
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+          scrolled ? "glass-panel border-b border-hairline" : "bg-transparent",
+        )}
+      >
+        <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+          <Link href="/" className="flex items-center gap-2 font-display text-sm sm:text-base font-bold uppercase tracking-widest text-text-primary">
+            <ShieldHalf className="h-5 w-5 text-signal" />
+            <span>
+              PROTO<span className="text-signal text-glow-green">COL</span>
+            </span>
+          </Link>
+
+          <div className="hidden items-center gap-8 sm:flex">
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="font-mono text-xs uppercase tracking-widest text-text-secondary transition-colors hover:text-signal"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+
+          <button
+            className="sm:hidden text-text-primary cursor-pointer"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </nav>
