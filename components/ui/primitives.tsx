@@ -148,3 +148,116 @@ export function CTAButton({
       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
     </Link>
   );
+}
+
+/* ------------------------------ Severity chip ----------------------------- */
+
+const severityStyles: Record<Severity, string> = {
+  critical: "text-danger border-danger/50 bg-danger/10",
+  high: "text-warning border-warning/50 bg-warning/10",
+  medium: "text-caution border-caution/50 bg-caution/10",
+  low: "text-muted-severity border-muted-severity/50 bg-muted-severity/10",
+};
+
+export function SeverityBadge({ level }: { level: Severity }) {
+  return (
+    <span
+      className={cn(
+        "inline-block rounded border px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest",
+        severityStyles[level],
+      )}
+    >
+      {level}
+    </span>
+  );
+}
+
+/* -------------------------------- Meter bar ------------------------------- */
+
+export function MeterBar({ label, value, max = 5 }: { label: string; value: number; max?: number }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true });
+  return (
+    <div ref={ref} className="flex items-center gap-3">
+      <span className="w-24 shrink-0 font-mono text-[11px] uppercase tracking-wider text-text-secondary">
+        {label}
+      </span>
+      <div className="flex flex-1 gap-1">
+        {Array.from({ length: max }).map((_, i) => (
+          <motion.span
+            key={i}
+            initial={{ opacity: 0.15 }}
+            animate={inView ? { opacity: i < value ? 1 : 0.15 } : undefined}
+            transition={{ duration: 0.3, delay: i * 0.06 }}
+            className={cn(
+              "h-2 flex-1 rounded-sm",
+              i < value ? "bg-signal box-glow-green" : "bg-white/10",
+            )}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------- Count-up stat ---------------------------- */
+
+export function StatCallout({ value, label }: { value: string; label: string }) {
+  return (
+    <div className="text-center">
+      <div className="font-display text-2xl sm:text-4xl font-bold text-signal text-glow-green">
+        {value}
+      </div>
+      <div className="mt-1 font-mono text-[11px] sm:text-xs uppercase tracking-wide text-text-secondary">
+        {label}
+      </div>
+    </div>
+  );
+}
+
+/* ---------------------------------- Ticker -------------------------------- */
+
+export function StatTicker({ items }: { items: string[] }) {
+  const doubled = [...items, ...items];
+  return (
+    <div className="relative overflow-hidden border-y border-hairline bg-surface/60 py-3">
+      <div className="ticker-track flex w-max gap-10 whitespace-nowrap">
+        {doubled.map((item, i) => (
+          <span key={i} className="font-mono text-xs sm:text-sm text-signal/90 tracking-wide">
+            <span className="text-cyan mr-2">▸</span>
+            {item}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* --------------------------------- Copy btn -------------------------------- */
+
+export function CopyButton({ text }: { text: string }) {
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const t = setTimeout(() => setCopied(false), 1600);
+    return () => clearTimeout(t);
+  }, [copied]);
+
+  return (
+    <button
+      type="button"
+      aria-label="Copy to clipboard"
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(text);
+          setCopied(true);
+        } catch {
+          setCopied(false);
+        }
+      }}
+      className="rounded border border-border-hairline px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-text-secondary transition-colors hover:border-signal hover:text-signal cursor-pointer"
+    >
+      {copied ? "Copied ✓" : "Copy"}
+    </button>
+  );
+}
