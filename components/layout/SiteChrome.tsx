@@ -68,3 +68,37 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </nav>
+
+        {open && (
+          <div className="glass-panel border-t border-hairline px-5 py-4 sm:hidden">
+            <div className="flex flex-col gap-4">
+              {NAV_LINKS.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="font-mono text-sm uppercase tracking-widest text-text-secondary hover:text-signal"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+      </header>
+
+      <main className="flex-1">{children}</main>
+
+      <footer className="border-t border-hairline bg-surface/60 px-5 py-10 sm:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 text-center">
+          <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-text-dim">
+            Field manual · researched, not slop
+          </p>
+          <p className="max-w-xl text-xs text-text-dim">
+            Test only within published program scope. Unauthorized testing is not
+            &ldquo;learning fast&rdquo; &mdash; it&apos;s a permanent ban and potential legal exposure.
+          </p>
+        </div>
+      </footer>
+    </>
+  );
+}
