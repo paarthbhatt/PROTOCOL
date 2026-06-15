@@ -58,3 +58,63 @@ export default function Home() {
                 <div className="grid gap-8 sm:grid-cols-[auto_1fr]">
                   <div className="flex sm:flex-col items-center sm:items-start gap-3">
                     <span className="font-display text-5xl font-black text-signal/30 sm:text-6xl">
+                      #{op.rank}
+                    </span>
+                    {op.rank === 1 && (
+                      <span className="rounded-full bg-signal/15 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-signal">
+                        Top Pick
+                      </span>
+                    )}
+                  </div>
+
+                  <div>
+                    <h3 className="font-display text-xl sm:text-2xl font-bold uppercase text-text-primary">
+                      {op.title}
+                    </h3>
+                    <p className="mt-2 text-sm sm:text-base text-text-secondary leading-relaxed">
+                      {op.tagline}
+                    </p>
+
+                    <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
+                      {op.stats.map((s) => (
+                        <StatCallout key={s.label} value={s.value} label={s.label} />
+                      ))}
+                    </div>
+
+                    <div className="mt-6 flex items-start gap-3 rounded-lg border border-hairline bg-void/40 p-4">
+                      <Quote className="mt-0.5 h-4 w-4 shrink-0 text-cyan" />
+                      <p className="text-sm text-text-secondary leading-relaxed">{op.why}</p>
+                    </div>
+
+                    <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                      <div className="space-y-2">
+                        <MeterBar label="Impact" value={op.impact} />
+                        <MeterBar label="Solvable" value={op.solvability} />
+                        <MeterBar label="Pay" value={op.wtp} />
+                      </div>
+                      <div className="flex flex-col justify-center gap-2 rounded-lg border border-hairline p-4">
+                        <span className="font-mono text-[10px] uppercase tracking-widest text-text-dim">
+                          Best-fit model
+                        </span>
+                        <span className="font-mono text-sm text-cyan">{op.model}</span>
+                      </div>
+                    </div>
+
+                    <div className="mt-5 flex flex-wrap gap-x-4 gap-y-1">
+                      {op.sources.map((s) => (
+                        <a
+                          key={s.url}
+                          href={s.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-mono text-[11px] text-text-dim underline decoration-dotted underline-offset-4 hover:text-signal"
+                        >
+                          {s.label} â†—
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </GlassCard>
+            </RevealOnView>
+          ))}
