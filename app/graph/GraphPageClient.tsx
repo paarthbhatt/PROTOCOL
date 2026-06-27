@@ -118,3 +118,159 @@ export default function GraphPageClient() {
           <RevealOnView>
             <p className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.4em] text-cyan text-glow-cyan">
               <Boxes className="h-4 w-4" />
+              Knowledge Universe
+            </p>
+            <h1 className="font-display text-3xl font-black uppercase text-text-primary text-glow-green sm:text-5xl">
+              Cybersecurity Knowledge Graph
+            </h1>
+            <p className="mx-auto mt-4 max-w-2xl text-text-secondary leading-relaxed">
+              {allNodes.length} concepts across 16 domains, {allEdges.length}+ real relationships.
+              Web, AI, Mobile, Cloud, Network, Malware, Active Directory, Wireless, IoT, Blockchain,
+              OSINT, Bug Bounty, Forensics, Red Team, Blue Team, and Dark Web — all connected.
+            </p>
+          </RevealOnView>
+        </div>
+      </section>
+
+      <div className="sticky top-[64px] z-30 border-b border-hairline bg-void/90 px-5 py-4 backdrop-blur-md sm:px-8">
+        <div className="mx-auto max-w-6xl">
+          <GraphSearch
+            query={query}
+            onQueryChange={setQuery}
+            activeCategories={activeCategories}
+            onToggleCategory={toggleCategory}
+            onClearCategories={() => setActiveCategories(new Set())}
+            resultCount={filteredNodes.length}
+          />
+        </div>
+      </div>
+
+      <section className="px-5 py-8 sm:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 sm:flex-row">
+          <GraphSidebar active={section} onChange={setSection} favoritesCount={favorites.length} />
+
+          <div className="min-w-0 flex-1">
+            <div className="mb-4">
+              <h2 className="font-display text-lg font-bold uppercase text-text-primary">{sectionTitle}</h2>
+              <p className="text-sm text-text-secondary">{sectionSubtitle}</p>
+            </div>
+
+            {section === "overview" && (
+              <>
+                <div className="mb-4 flex justify-end">
+                  <ViewSwitcher active={view} onChange={setView} />
+                </div>
+
+                {showLite3DNotice && (
+                  <p className="mb-3 font-mono text-[10px] uppercase tracking-widest text-warning">
+                    Reduced complexity active on this device — try the 2D view, or force full effects in Settings.
+                  </p>
+                )}
+
+                <div className="relative grid gap-4 lg:grid-cols-[1fr_360px]">
+                  <div
+                    className="pointer-events-none absolute -inset-16 -z-10 opacity-70 blur-3xl"
+                    style={{
+                      background:
+                        "radial-gradient(closest-side, rgba(124,58,237,0.22), transparent 70%), radial-gradient(closest-side at 80% 20%, rgba(34,211,238,0.18), transparent 65%), radial-gradient(closest-side at 20% 80%, rgba(255,61,240,0.16), transparent 65%)",
+                    }}
+                  />
+                  <div
+                    ref={panelRef}
+                    className={cn(
+                      "glass-panel relative h-[70vh] min-h-[480px] overflow-hidden rounded-xl",
+                      isFullscreen && "!h-screen !rounded-none",
+                    )}
+                  >
+                    <button
+                      type="button"
+                      onClick={toggleFullscreen}
+                      aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
+                      className="absolute right-3 top-3 z-20 flex h-8 w-8 items-center justify-center rounded-md border border-hairline bg-surface/70 text-text-secondary transition-colors hover:text-signal hover:bg-signal/10 cursor-pointer"
+                    >
+                      {isFullscreen ? <Minimize className="h-4 w-4" /> : <Maximize className="h-4 w-4" />}
+                    </button>
+                    {view === "3d" && (
+                      <GraphView3D
+                        nodes={filteredNodes}
+                        edges={filteredEdges}
+                        onSelect={handleSelect}
+                        focusId={selectedId}
+                        forceFullFx={settings.forceFullFx}
+                        reducedMotionOverride={settings.reducedMotionOverride}
+                      />
+                    )}
+                    {view === "2d" && (
+                      <GraphView2D
+                        nodes={filteredNodes}
+                        edges={filteredEdges}
+                        onSelect={handleSelect}
+                        selectedId={selectedId}
+                      />
+                    )}
+                    {view === "matrix" && (
+                      <div className="h-full w-full p-4">
+                        <MatrixView nodes={filteredNodes} onSelect={handleSelect} selectedId={selectedId} />
+                      </div>
+                    )}
+                    {view === "table" && (
+                      <TableView
+                        nodes={filteredNodes}
+                        degreeMap={degreeMap}
+                        onSelect={handleSelect}
+                        selectedId={selectedId}
+                      />
+                    )}
+                    {view === "timeline" && (
+                      <TimelineView nodes={filteredNodes} onSelect={handleSelect} selectedId={selectedId} />
+                    )}
+                    {view === "detail" && <DetailView nodeId={selectedId} onSelect={handleSelect} />}
+                  </div>
+
+                  <div className="h-[70vh] min-h-[480px]">
+                    {selectedId ? (
+                      <NodeDetailPanel
+                        nodeId={selectedId}
+                        onClose={() => setSelectedId(null)}
+                        onNavigate={handleSelect}
+                        onOpenDetail={handleOpenDetail}
+                        isFavorite={isFavorite}
+                        onToggleFavorite={toggleFavorite}
+                      />
+                    ) : (
+                      <div className="glass-panel flex h-full flex-col items-center justify-center rounded-xl p-6 text-center">
+                        <Boxes className="h-8 w-8 text-text-dim" />
+                        <p className="mt-3 font-mono text-xs uppercase tracking-widest text-text-dim">
+                          Select a node to inspect it
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </>
+            )}
+
+            {section === "favorites" && (
+              <FavoritesPanel favoriteIds={favorites} onSelect={handleOpenDetail} onToggleFavorite={toggleFavorite} />
+            )}
+
+            {section === "compare" && <ComparePanel />}
+
+            {section === "stats" && <StatsPanel onSelect={handleOpenDetail} />}
+
+            {section === "kb" && <KnowledgeBasePanel />}
+
+            {section === "settings" && (
+              <SettingsPanel
+                settings={settings}
+                onUpdate={updateSettings}
+                onClearFavorites={clearFavorites}
+                favoritesCount={favorites.length}
+              />
+            )}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
