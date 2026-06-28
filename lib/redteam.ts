@@ -40,7 +40,7 @@ export const jobTracks: JobTrack[] = [
     bullets: [
       "Prompt injection (direct/indirect), jailbreaks, data exfiltration via tool-use, RAG poisoning, model extraction, training-data membership inference, agentic-tool abuse (excessive agency), guardrail/classifier bypass, multimodal (image/audio) attack surfaces.",
       "Familiarity with frameworks: MITRE ATLAS, OWASP Top 10 for LLM Apps, NIST AI RMF, Garak, PyRIT (Microsoft), promptfoo.",
-      "Understanding of model internals helps (transformers, RLHF, fine-tuning) but not always mandatory â€” many roles hire from a security background and train on AI specifics.",
+      "Understanding of model internals helps (transformers, RLHF, fine-tuning) but not always mandatory — many roles hire from a security background and train on AI specifics.",
     ],
     requirements:
       "Strong security fundamentals + ML/AI familiarity, published research or CTF (AI-specific CTFs e.g. Gandalf, HackAPrompt) a strong differentiator, portfolio of found jailbreaks/vulns.",
@@ -51,7 +51,7 @@ export const jobTracks: JobTrack[] = [
     summary: "Tor tradecraft, attribution, and CTI platform work.",
     bullets: [
       "Tor/I2P tradecraft, sock-puppet operational security, marketplace/forum monitoring, threat actor attribution, cryptocurrency tracing basics, breach-data analysis, malware-as-a-service tracking.",
-      'Legal/ethical boundaries are critical here â€” always under authorized engagement or law-enforcement/intel contract; never freelance dark-web "hacking back."',
+      'Legal/ethical boundaries are critical here — always under authorized engagement or law-enforcement/intel contract; never freelance dark-web "hacking back."',
     ],
     requirements:
       "OSINT tooling (Maltego, SpiderFoot, Recon-ng), CTI platforms (MISP, ThreatConnect), often requires clearance for govt/LE-adjacent roles.",
@@ -59,18 +59,18 @@ export const jobTracks: JobTrack[] = [
   {
     id: "gov",
     title: "Government / Cleared Roles",
-    summary: "US-centric example â€” adapt to your country.",
+    summary: "US-centric example — adapt to your country.",
     bullets: [
       "Requires citizenship + ability to obtain Secret/Top Secret/TS-SCI clearance (polygraph for some agencies).",
       "DoD 8570/8140 compliance certs mandatory baseline (Security+, CySA+, or GPEN/OSCP-equivalent depending on level).",
       "Typical employers: NSA, CISA, DoD Cyber Command, DHS, FBI Cyber, defense contractors (Booz Allen, MITRE, Leidos, Raytheon/RTX, Peraton, ManTech).",
     ],
-    requirements: "Citizenship + clearance eligibility is the hard gate â€” everything else is secondary.",
+    requirements: "Citizenship + clearance eligibility is the hard gate — everything else is secondary.",
   },
   {
     id: "cloud",
     title: "Cloud Security Red Teaming",
-    summary: "Newest track â€” IAM, serverless, and container breakouts.",
+    summary: "Newest track — IAM, serverless, and container breakouts.",
     bullets: [
       "Azure/AWS/GCP misconfiguration exploitation, IAM privilege escalation, serverless abuse, Kubernetes container breakouts, cross-tenant attacks.",
     ],
@@ -96,12 +96,12 @@ export const certifications: Certification[] = [
   { tier: "tier2", name: "GPEN / GXPN / GWAPT (GIAC)", focus: "Methodology + legal context", notes: "Preferred/required in govt & regulated industries" },
   { tier: "tier2", name: "CRTP / CRTE (Altered Security)", focus: "AD attack paths, budget alternative to OSEP", notes: "Good stepping stone" },
   { tier: "tier2", name: "eJPT / eCPPT (INE)", focus: "Entry-level practical pentest", notes: "Good for breaking in" },
-  { tier: "tier2", name: "OSED (EXP-301)", focus: "Windows exploit dev", notes: "Completes OSCEÂ³ with OSEP+OSWE" },
+  { tier: "tier2", name: "OSED (EXP-301)", focus: "Windows exploit dev", notes: "Completes OSCE³ with OSEP+OSWE" },
   { tier: "tier3", name: "CPTS (HTB Academy)", focus: "Practical, affordable, well-regarded by hiring managers", notes: "Rising in popularity" },
   { tier: "baseline", name: "Security+ / CySA+", focus: "DoD 8570 entry baseline", notes: "Required floor for many govt contracts" },
-  { tier: "ai", name: "AI Security Professional (varies by vendor)", focus: "Emerging AI red-team credentials", notes: "No single dominant cert yet â€” portfolio/research matters more" },
-  { tier: "ai", name: "OWASP LLM Top 10 practitioner badges", focus: "LLM-specific vulnerability classes", notes: "No single dominant cert yet â€” portfolio/research matters more" },
-  { tier: "ai", name: "SANS SEC595 / AIS certificates", focus: "AI security coursework track", notes: "No single dominant cert yet â€” portfolio/research matters more" },
+  { tier: "ai", name: "AI Security Professional (varies by vendor)", focus: "Emerging AI red-team credentials", notes: "No single dominant cert yet — portfolio/research matters more" },
+  { tier: "ai", name: "OWASP LLM Top 10 practitioner badges", focus: "LLM-specific vulnerability classes", notes: "No single dominant cert yet — portfolio/research matters more" },
+  { tier: "ai", name: "SANS SEC595 / AIS certificates", focus: "AI security coursework track", notes: "No single dominant cert yet — portfolio/research matters more" },
 ];
 
 export const certTierLabels: Record<CertTier, string> = {
@@ -113,7 +113,7 @@ export const certTierLabels: Record<CertTier, string> = {
 };
 
 export const recommendedCertPath =
-  "Security+ (if starting cold) â†’ OSCP â†’ branch into OSEP (red team) or OSWE (web) or CRTO (Cobalt Strike ops) â†’ GPEN/CISSP for govt/senior tracks â†’ AI-specific coursework/CTFs layered on top once core offensive skills are solid.";
+  "Security+ (if starting cold) → OSCP → branch into OSEP (red team) or OSWE (web) or CRTO (Cobalt Strike ops) → GPEN/CISSP for govt/senior tracks → AI-specific coursework/CTFs layered on top once core offensive skills are solid.";
 
 export interface CourseItem {
   name: string;
@@ -131,13 +131,13 @@ export const courseGroups: CourseGroup[] = [
     category: "Core offensive training",
     items: [
       { name: "OffSec (PEN-200/300, WEB-300, EXP-301)", note: "Gold standard, expensive but worth it.", url: "https://www.offensive-security.com" },
-      { name: "Zero-Point Security â€” Red Team Ops (CRTO I & II)", note: "Best Cobalt Strike / tradecraft course." },
-      { name: "Altered Security â€” CRTP / CRTE / CRTM", note: "Budget-friendly AD attack path training." },
+      { name: "Zero-Point Security — Red Team Ops (CRTO I & II)", note: "Best Cobalt Strike / tradecraft course." },
+      { name: "Altered Security — CRTP / CRTE / CRTM", note: "Budget-friendly AD attack path training." },
       { name: "HTB Academy + Hack The Box Pro Labs", note: "Hands-on, CPTS path, great for building lab muscle memory." },
-      { name: "TryHackMe", note: "Red Teaming path, AD path â€” great for beginners and structured learning." },
+      { name: "TryHackMe", note: "Red Teaming path, AD path — great for beginners and structured learning." },
       { name: "PortSwigger Web Security Academy", note: "Free. Best free resource for web app vulns, maps directly to Burp Suite skills.", url: "https://portswigger.net/web-security" },
       { name: "PentesterLab", note: "Practical web exploitation exercises." },
-      { name: "SANS/GIAC courses (SEC560, SEC565, SEC504)", note: "Expensive, employer-sponsored ideal â€” gold standard for govt/enterprise credibility." },
+      { name: "SANS/GIAC courses (SEC560, SEC565, SEC504)", note: "Expensive, employer-sponsored ideal — gold standard for govt/enterprise credibility." },
     ],
   },
   {
@@ -147,15 +147,15 @@ export const courseGroups: CourseGroup[] = [
       { name: "Microsoft PyRIT documentation + Azure AI red teaming guidance", note: "Automated LLM red-teaming tooling from Microsoft." },
       { name: "OWASP GenAI Security Project", note: "LLM Top 10, Agentic AI Top 10." },
       { name: 'NVIDIA/DeepLearning.AI "Red Teaming LLM Applications"', note: "Short course, free." },
-      { name: "Gandalf (Lakera) and HackAPrompt", note: "Gamified prompt-injection CTFs â€” great portfolio pieces." },
+      { name: "Gandalf (Lakera) and HackAPrompt", note: "Gamified prompt-injection CTFs — great portfolio pieces." },
       { name: "MITRE ATLAS", note: "Study real adversarial ML case studies." },
-      { name: "Local AI setup â€” Ollama or LM Studio", note: "Run models locally to practice jailbreaks and prompt injections offline, safely." },
+      { name: "Local AI setup — Ollama or LM Studio", note: "Run models locally to practice jailbreaks and prompt injections offline, safely." },
     ],
   },
   {
     category: "Dark Web / OSINT",
     items: [
-      { name: "TCM Security â€” OSINT course", note: "Affordable and practical." },
+      { name: "TCM Security — OSINT course", note: "Affordable and practical." },
       { name: "Maltego / SpiderFoot official tutorials", note: "Core OSINT tooling walkthroughs." },
       { name: "Bellingcat's Online Investigation Toolkit", note: "Free, widely respected in the OSINT community." },
     ],
@@ -208,18 +208,18 @@ export const questionBank: QuestionTrack[] = [
           "I'd find a feature that fetches an external URL (like a webhook or PDF generator) and inject http://169.254.169.254/latest/meta-data/iam/security-credentials/. In AWS (IMDSv1), this returns temporary AWS access keys. Defense: Use IMDSv2 (requires a session token via PUT request), restrict egress traffic via network policies, and validate/sanitize user-supplied URLs.",
       },
       {
-        q: "What's the difference between JWT alg:none attack, key confusion (RS256â†’HS256), and a weak-secret brute force?",
+        q: "What's the difference between JWT alg:none attack, key confusion (RS256→HS256), and a weak-secret brute force?",
         answer:
           "alg:none: Setting the algorithm to 'none' and removing the signature; poorly configured backends accept it without checking. Key confusion: Changing asymmetric RS256 to symmetric HS256 and signing the JWT using the public key (if leaked) as the symmetric secret. Brute force: Cracking an HS256 token offline using Hashcat/John if the secret string is weak.",
       },
       { q: "How do you test GraphQL APIs for introspection abuse, batching attacks, and authorization flaws?" },
-      { q: "Explain insecure deserialization â€” walk through exploiting a Java or PHP gadget chain conceptually." },
+      { q: "Explain insecure deserialization — walk through exploiting a Java or PHP gadget chain conceptually." },
       { q: "How would you bypass a WAF blocking <script> tags?" },
       { q: "What's your methodology for testing OAuth2/OIDC implementations for flaws (redirect_uri manipulation, PKCE downgrade)?" },
       { q: "Describe a time you found a business-logic flaw that automated scanners missed." },
     ],
     behavioral: [
-      { q: "A client's production app breaks during your testing â€” walk me through what you do next." },
+      { q: "A client's production app breaks during your testing — walk me through what you do next." },
       { q: "How do you prioritize findings when you have 40 vulns and a report deadline tomorrow?" },
       { q: "How do you explain a critical vuln to a non-technical stakeholder?" },
     ],
@@ -229,12 +229,12 @@ export const questionBank: QuestionTrack[] = [
     label: "Network / AD Red Team",
     technical: [
       {
-        q: "Walk through a full AD attack path: initial foothold â†’ domain admin. Name at least 3 distinct techniques.",
+        q: "Walk through a full AD attack path: initial foothold → domain admin. Name at least 3 distinct techniques.",
         answer:
           "Initial: Phishing with a malicious macro (foothold). PrivEsc/Recon: Run BloodHound; find the current user has genericWrite over a group. Lateral: Kerberoast a service account, crack the hash to get a password. DA: Use the service account which has local admin on a server where a Domain Admin token is in memory (dump LSASS via Mimikatz) or abuse a delegation misconfiguration to forge a ticket for a DA.",
       },
       {
-        q: "Explain Kerberoasting vs AS-REP roasting â€” detection differences and mitigations.",
+        q: "Explain Kerberoasting vs AS-REP roasting — detection differences and mitigations.",
         answer:
           "Kerberoasting: Targets Service Principal Names (SPNs). Any authenticated user can request a TGS (Service Ticket) for an SPN. The TGS is encrypted with the service account's NTLM hash, which can be cracked offline. AS-REP Roasting: Targets users who do NOT have \"Do not require Kerberos preauthentication\" enabled. An attacker can request an AS-REP for that user, encrypted with the user's password hash, and crack it offline.",
       },
@@ -244,7 +244,7 @@ export const questionBank: QuestionTrack[] = [
           "Golden Ticket: Forged TGT (Ticket Granting Ticket) created by compromising the KRBTGT account hash. Grants unrestricted access to the entire domain. Silver Ticket: Forged TGS (Service Ticket) created by compromising a specific service account hash (e.g. CIFS/SMB). Only grants access to that specific service.",
       },
       {
-        q: "How do you evade modern EDR (e.g. CrowdStrike/Defender for Endpoint) during a red team op â€” discuss process injection, unhooking, AMSI bypass conceptually.",
+        q: "How do you evade modern EDR (e.g. CrowdStrike/Defender for Endpoint) during a red team op — discuss process injection, unhooking, AMSI bypass conceptually.",
         answer:
           "Techniques include: unhooking user-land APIs (by reloading fresh NTDLL from disk), indirect syscalls to avoid hooking altogether, obfuscating/encrypting shellcode in memory, using sleep obfuscation (Ekko/Foliage) to hide memory while the beacon sleeps, and patching AMSI/ETW in memory to blind telemetry.",
       },
@@ -255,7 +255,7 @@ export const questionBank: QuestionTrack[] = [
       { q: "Describe the difference between a pentest, a red team engagement, and a purple team exercise." },
     ],
     behavioral: [
-      { q: "Tell me about a time an op nearly triggered incident response â€” how did you handle it and what did you learn?" },
+      { q: "Tell me about a time an op nearly triggered incident response — how did you handle it and what did you learn?" },
       { q: "How do you collaborate with the blue team post-engagement (purple teaming)?" },
     ],
   },
@@ -298,3 +298,184 @@ export const questionBank: QuestionTrack[] = [
     ],
   },
   {
+    id: "cloud",
+    label: "Cloud Security",
+    technical: [
+      {
+        q: "How do you exploit an overly permissive AWS IAM role attached to an EC2 instance?",
+        answer:
+          "First, compromise the EC2 instance (e.g. via web vuln or SSRF). Query the metadata service (169.254.169.254) to steal the IAM role's temporary credentials. Use the AWS CLI with these credentials to enumerate permissions. If the role has iam:PutUserPolicy or iam:AttachUserPolicy, attach an AdministratorAccess policy to a user I control to achieve full account takeover.",
+      },
+    ],
+    behavioral: [],
+  },
+  {
+    id: "darkweb",
+    label: "Dark Web / OSINT",
+    technical: [
+      { q: "Walk through your sock-puppet OPSEC when investigating a dark web marketplace — what do you never do?" },
+      { q: "How do you attribute a threat actor across forums using writing-style/metadata correlation?" },
+      { q: "What tools do you use for breach-data correlation and validation, and how do you avoid using stolen data unlawfully?" },
+      { q: "Explain how cryptocurrency tracing works at a high level (clustering heuristics, mixers, exchanges)." },
+      { q: "How do you stay within legal/ethical boundaries when monitoring dark web activity for a client?" },
+    ],
+    behavioral: [
+      { q: "Describe a case where OSINT led to actionable threat intelligence for a client." },
+      { q: "How do you handle discovering evidence of a crime unrelated to your engagement scope (e.g. CSAM, direct threats) during an investigation?" },
+    ],
+  },
+  {
+    id: "gov",
+    label: "Government / Cleared",
+    technical: [
+      { q: "Are you eligible for and willing to undergo a background investigation for a Secret/TS/TS-SCI clearance?" },
+      { q: "How do DoD 8570/8140 requirements map to the certifications you hold?" },
+      { q: "Describe how classified engagement rules of engagement differ from commercial pentest ROEs." },
+      { q: "How do you handle the added restrictions on tooling/reporting when operating on government networks (no cloud-based scanners, air-gapped reporting, etc.)?" },
+    ],
+    behavioral: [],
+  },
+  {
+    id: "general",
+    label: "General / Cross-Cutting",
+    technical: [],
+    behavioral: [
+      { q: "Walk me through your last major finding end to end — recon, exploitation, impact, remediation advice." },
+      { q: "How do you stay current with new attack techniques and CVEs?" },
+      { q: "Tell me about a time you disagreed with a team lead on scope or methodology." },
+      { q: "How do you write a report a CISO and a developer can both act on?" },
+      { q: "What's your process when you accidentally cause unintended impact during an authorized test?" },
+      { q: 'Where do you draw the ethical line even when a client "asks" for something outside authorized scope?' },
+      { q: "How do you keep engagement data (creds, PII, findings) secure during and after an assessment?" },
+    ],
+  },
+];
+
+export interface CompRow {
+  role: string;
+  sector: string;
+  usRemote: string;
+  indiaBase: string;
+  indiaForUsEu: string;
+  notes: string;
+}
+
+export const compensationRows: CompRow[] = [
+  { role: "Junior Pentester", sector: "Private", usRemote: "$80K–$110K", indiaBase: "₹6L–₹12L", indiaForUsEu: "$30K–$50K (~₹25L–₹40L)", notes: "Entry point, OSCP/eJPT level" },
+  { role: "Web App Pentester (mid)", sector: "Private (consulting)", usRemote: "$110K–$150K", indiaBase: "₹15L–₹25L", indiaForUsEu: "$50K–$80K (~₹40L–₹65L)", notes: "NCC Group/Mandiant-tier firms use OSCP as baseline" },
+  { role: "Red Team Operator", sector: "Private", usRemote: "$130K–$190K", indiaBase: "₹25L–₹40L", indiaForUsEu: "$80K–$120K (~₹65L–₹1Cr)", notes: "CRTO/OSEP expected" },
+  { role: "Senior Red Team Lead", sector: "Private", usRemote: "$170K–$230K+", indiaBase: "₹30L–₹50L", indiaForUsEu: "—", notes: "CISSP/OSEE, team leadership" },
+  { role: "Security Engineer (Red Team)", sector: "Private (big tech)", usRemote: "Avg $205K", indiaBase: "₹40L–₹80L+", indiaForUsEu: "—", notes: "Big tech/FAANG-adjacent" },
+  { role: "AI Red Team Researcher", sector: "Frontier Labs", usRemote: "$180K–$280K+", indiaBase: "₹35L–₹60L+", indiaForUsEu: "$100K–$180K (~₹80L–₹1.5Cr)", notes: "Highest ceiling in the field currently; equity on top" },
+  { role: "LLM Security Engineer", sector: "Private", usRemote: "$150K–$230K", indiaBase: "—", indiaForUsEu: "—", notes: "Model security + traditional appsec blend" },
+  { role: "Dark Web / OSINT Analyst", sector: "Private/MSSP", usRemote: "$90K–$140K", indiaBase: "₹8L–₹18L", indiaForUsEu: "—", notes: "Higher with CTI platform expertise" },
+  { role: "Government Red Teamer", sector: "Gov/Defense", usRemote: "$120K–$180K", indiaBase: "N/A", indiaForUsEu: "N/A", notes: "+15–30% clearance premium; TS/SCI adds value" },
+];
+
+export const compMarketNote =
+  "EU AI Act enforcement (full effect Aug 2, 2026) is driving a sharp private-sector demand spike for AI red teamers; only ~14% of orgs report having adequate AI security talent (WEF 2025), creating a strong candidate's market. Government/cleared roles remain the more stable, defined-progression path but currently trail frontier AI labs at the top end of comp.";
+
+export const compSources: { label: string; url: string }[] = [
+  { label: "Red Teamer Salary in 2026 – Salary Solver", url: "https://salarysolver.com/red-teamer-salary/" },
+  { label: "AI Red Teamer Career Guide 2026 – TechJack Solutions", url: "https://techjacksolutions.com/careers/ai-careers/ai-red-teamer/" },
+  { label: "10 Best AI Red Teaming Jobs 2026 – The Interview Guys", url: "https://blog.theinterviewguys.com/best-ai-red-teaming-job/" },
+  { label: "Glassdoor – Red Team Security Engineer", url: "https://www.glassdoor.com/Salaries/red-team-security-engineer-salary-SRCH_KO0,26.htm" },
+  { label: "ZipRecruiter – Red Teamer Salary", url: "https://www.ziprecruiter.com/Jobs/Red-Teamer-Salary" },
+  { label: "ZipRecruiter – AI Red Teamer", url: "https://www.ziprecruiter.com/Jobs/Ai-Red-Teamer" },
+  { label: "Indeed – Red Team Operator Salaries", url: "https://www.indeed.com/career/red-team-operator/salaries" },
+  { label: "CyberSecJobs – Red Team vs Blue Team", url: "https://cybersecjobs.com/red-team-cleared-positions-vs-blue-team-career-trajectories/" },
+  { label: "Red Team Guide – Best Certs 2026", url: "https://redteamguide.com/certifications/best-cybersecurity-certs-2026/" },
+  { label: "GIAC – Offensive Operations", url: "https://www.giac.org/focus-areas/offensive-operations" },
+  { label: "Macksofy – OSEP vs OSCP 2026", url: "https://www.macksofytrainings.com/osep-vs-oscp/" },
+  { label: "Macksofy – Red Team Certs India 2026", url: "https://www.macksofytrainings.com/red-team-certifications-india-2026/" },
+];
+
+export const remoteNotes: string[] = [
+  "Fully-remote roles cluster in: web app pentest consulting (client engagements are remote-friendly), AI red teaming boutiques/consultancies, and CTI/OSINT analyst roles.",
+  "Frontier AI labs (OpenAI, Anthropic, Google DeepMind) still lean hybrid/onsite for core research red team roles (SF Bay Area concentration), though contractor/part-time red teaming (e.g. external red team programs) is often remote and project-based.",
+  "Government roles are the least likely to be fully remote due to facility/clearance/SCIF requirements — expect at minimum hybrid with on-site days for classified work.",
+  "For remote interviews specifically, expect: a take-home practical (web app or AD lab), a live technical screen (whiteboard an attack chain), and a report-writing sample review — remote employers weight written communication heavily since there's no in-person mentorship to compensate for weak reporting.",
+];
+
+export interface FresherTip {
+  title: string;
+  detail: string;
+}
+
+export const fresherTips: FresherTip[] = [
+  {
+    title: 'Bypass HR through "Proof of Work" (Bounties & CVEs)',
+    detail:
+      "US startups and boutique security firms care about results, not a traditional resume. Getting valid high/critical bugs on HackerOne/Bugcrowd for western companies acts as a verified resume. Discovering a 0-day in a popular open-source tool and publishing a well-written blog post about it — shared on X/LinkedIn — works the same way.",
+  },
+  {
+    title: "Target the Right Companies (Avoid Enterprises)",
+    detail:
+      "Large Fortune 500 companies rarely hire remote freshers globally due to tax and compliance overhead. Target Series A/B startups in Web3, AI, and SaaS — they hire via EORs (Deel, Remote.com) or direct B2B contracts, want top talent quickly, and care less about geography.",
+  },
+  {
+    title: "Master Asynchronous Communication & English Writing",
+    detail:
+      "Remote teams live in Slack and written reports. Your penetration testing reports must be flawless in English. Emphasize your ability to work asynchronously — e.g. overlapping 4 hours with US EST and working the rest independently.",
+  },
+  {
+    title: "Build a Niche Specialization Early",
+    detail:
+      "Generalist pentesting is saturated. Specializing in AI/LLM Security, Smart Contract Auditing, or Cloud Infrastructure drastically reduces your competition globally. A fresher deeply knowledgeable about PyRIT and RAG poisoning is rarer than a mid-level web pentester.",
+  },
+  {
+    title: "Contracting / Tax Basics (B2B)",
+    detail:
+      "Be prepared to be hired as an Independent Contractor (B2B). You will likely need to register a sole proprietorship or GST in India and invoice the US company monthly. Use platforms like Deel, Payoneer, or Wise for receiving USD.",
+  },
+];
+
+export interface PrepWeek {
+  period: string;
+  goals: string[];
+}
+
+export const prepPlan: PrepWeek[] = [
+  {
+    period: "Weeks 1–4",
+    goals: [
+      "PortSwigger Web Security Academy — finish all tracks.",
+      "Start OSCP PEN-200 material.",
+      "Stand up a home AD lab (GOAD or DetectionLab).",
+      "Stand up local Ollama instances for AI prompt injection testing.",
+    ],
+  },
+  {
+    period: "Weeks 5–8",
+    goals: [
+      "OSCP exam prep + HTB Academy CPTS path machines.",
+      "Start Learn Prompting + OWASP GenAI Top 10 for the AI track.",
+      "Write one technical blog post.",
+    ],
+  },
+  {
+    period: "Weeks 9–10",
+    goals: [
+      "Take the OSCP exam.",
+      "Begin CRTO or OSEP (network red team) or OSWE (web track), depending on target.",
+      "Complete Gandalf/HackAPrompt challenges.",
+    ],
+  },
+  {
+    period: "Weeks 11–12",
+    goals: [
+      "Build an AI red teaming portfolio — write up 2–3 jailbreak case studies.",
+      "Polish resume and report-writing samples.",
+      "Mock interviews on the full question bank.",
+      "Start networking directly with security engineering managers on LinkedIn/Twitter.",
+    ],
+  },
+  {
+    period: "Ongoing",
+    goals: [
+      "1 CTF per month.",
+      "Follow MITRE ATLAS + OWASP GenAI Security Project updates.",
+      "Track EU AI Act enforcement news for AI-track interviews.",
+    ],
+  },
+];
