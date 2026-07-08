@@ -646,3 +646,64 @@ export const edges: KGEdge[] = [
   { source: "can-bus", target: "iot-security", relation: "related-to" },
   { source: "firmware-analysis", target: "secrets-management", relation: "related-to" },
 
+  // --- Blockchain relationships ---
+  { source: "smart-contract-security", target: "reentrancy", relation: "related-to" },
+  { source: "smart-contract-security", target: "flash-loans", relation: "related-to" },
+  { source: "smart-contract-security", target: "oracle-manipulation", relation: "related-to" },
+  { source: "smart-contract-security", target: "bridge-attacks", relation: "related-to" },
+  { source: "flash-loans", target: "oracle-manipulation", relation: "enables" },
+  { source: "smart-contract-security", target: "signature-replay", relation: "related-to" },
+  { source: "smart-contract-security", target: "mev", relation: "related-to" },
+  { source: "blockchain-forensics", target: "bridge-attacks", relation: "detected-by" },
+
+  // --- OSINT relationships ---
+  { source: "google-dorking", target: "shodan", relation: "related-to" },
+  { source: "shodan", target: "censys", relation: "related-to" },
+  { source: "whois-asn", target: "certificate-transparency", relation: "related-to" },
+  { source: "certificate-transparency", target: "subdomain-enumeration", relation: "enables" },
+  { source: "metadata-analysis", target: "opsec", relation: "related-to" },
+
+  // --- Bug Bounty relationships ---
+  { source: "subdomain-enumeration", target: "subfinder", relation: "related-to" },
+  { source: "subdomain-enumeration", target: "amass", relation: "related-to" },
+  { source: "subfinder", target: "httpx", relation: "enables" },
+  { source: "httpx", target: "nuclei", relation: "enables" },
+  { source: "ffuf", target: "wordlists", relation: "requires" },
+  { source: "katana", target: "gau", relation: "related-to" },
+  { source: "javascript-analysis", target: "payloads-all-the-things", relation: "related-to" },
+  { source: "report-writing", target: "vdp", relation: "related-to" },
+
+  // --- Forensics relationships ---
+  { source: "memory-forensics", target: "volatility", relation: "related-to" },
+  { source: "disk-forensics", target: "autopsy", relation: "related-to" },
+  { source: "log-analysis", target: "timeline-analysis", relation: "related-to" },
+  { source: "log-analysis", target: "siem", relation: "related-to" },
+
+  // --- Red Team relationships ---
+  { source: "mitre-attack", target: "initial-access", relation: "part-of" },
+  { source: "mitre-attack", target: "credential-access", relation: "part-of" },
+  { source: "mitre-attack", target: "lateral-movement", relation: "part-of" },
+  { source: "mitre-attack", target: "defense-evasion", relation: "part-of" },
+  { source: "mitre-attack", target: "command-and-control", relation: "part-of" },
+  { source: "mitre-attack", target: "exfiltration", relation: "part-of" },
+  { source: "initial-access", target: "credential-access", relation: "enables" },
+  { source: "credential-access", target: "lateral-movement", relation: "enables" },
+  { source: "defense-evasion", target: "edr-evasion", relation: "related-to" },
+  { source: "command-and-control", target: "c2-frameworks", relation: "related-to" },
+
+  // --- Blue Team relationships ---
+  { source: "soc", target: "siem", relation: "requires" },
+  { source: "soc", target: "soar", relation: "requires" },
+  { source: "threat-hunting", target: "detection-engineering", relation: "related-to" },
+  { source: "detection-engineering", target: "sigma", relation: "related-to" },
+  { source: "detection-engineering", target: "yara", relation: "related-to" },
+  { source: "detection-engineering", target: "suricata-snort", relation: "related-to" },
+  { source: "codeql-semgrep", target: "detection-engineering", relation: "related-to" },
+
+  // --- Dark Web relationships ---
+  { source: "tor", target: "hidden-services", relation: "enables" },
+  { source: "hidden-services", target: "dark-web-marketplaces", relation: "related-to" },
+  { source: "opsec", target: "tor", relation: "requires" },
+  { source: "threat-intelligence", target: "dark-web-marketplaces", relation: "related-to" }
+];
+
